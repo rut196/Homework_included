@@ -1,0 +1,111 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f5f5f5;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.home-header {
+    text-align: center;
+    color: #2c3e50;
+    font-size: 28px;
+    margin-bottom: 40px;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 10px;
+}
+
+.menu-container {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 6px;
+    margin-bottom: 30px;
+}
+
+.homework-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    /* เปลี่ยนตรงนี้เพื่อจัดให้อยู่ตรงกลาง */
+    gap: 20px;
+    /* ระยะห่างระหว่างกล่องที่เหมาะสม */
+    flex-wrap: wrap;
+}
+
+.homework-card {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    flex-basis: calc(33.33% - 20px);
+    /* Sets each card to take up about one-third of the space, accounting for the gap */
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    /* Stacks the content inside the card vertically */
+    justify-content: space-between;
+    /* Pushes the button to the bottom */
+}
+
+.card-title {
+    background-color: #3498db;
+    color: white;
+    padding: 15px;
+    margin: 0;
+    text-align: center;
+    font-size: 20px;
+    border-radius: 8px 8px 0 0;
+}
+
+.card-content {
+    padding: 15px;
+    flex-grow: 1;
+    /* Makes the content area fill up available space */
+}
+
+.card-content p {
+    margin: 0 0 10px 0;
+    font-size: 14px;
+    color: #555;
+}
+
+.card-button {
+    display: block;
+    background-color: #3498db;
+    color: white;
+    padding: 12px;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 0 0 8px 8px;
+    transition: background-color 0.3s;
+}
+
+.card-button:hover {
+    background-color: #2980b9;
+}
+
+/* Media query for smaller screens */
+@media (max-width: 768px) {
+    .homework-list {
+        flex-direction: column;
+        /* Stacks the cards vertically on small screens */
+        gap: 25px;
+    }
+
+    .homework-card {
+        flex-basis: auto;
+        /* Reverts to automatic sizing */
+        width: 100%;
+    }
+}

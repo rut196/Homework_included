@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เครื่องคำนวณเงินออม</title>
+    <link rel="stylesheet" href="styles/style1.css">
+</head>
+
+<body>
+    <div class="calculator-container">
+        <h1>เครื่องคำนวณเงินออม</h1>
+        <div class="input-group">
+            <label for="monthlySavings">เงินออมรายเดือน (บาท):</label>
+            <input type="number" id="monthlySavings" value="1000">
+        </div>
+        <div class="input-group">
+            <label for="annualReturn">อัตราผลตอบแทนเฉลี่ยต่อปี (%):</label>
+            <input type="number" id="annualReturn" value="5" step="0.1">
+        </div>
+        <div class="input-group">
+            <label for="years">ระยะเวลาการออม (ปี):</label>
+            <input type="number" id="years" value="10">
+        </div>
+
+        <button onclick="calculateSavings()">คำนวณ</button>
+
+        <div id="result">
+            <h2>สรุปผล</h2>
+            <p>เงินต้นทั้งหมดที่ออม: <span id="totalPrincipal"></span> บาท</p>
+            <p>ผลตอบแทนจากการลงทุน: <span id="totalReturn"></span> บาท</p>
+            <p>ยอดเงินรวมทั้งหมดในอนาคต: <span id="finalAmount"></span> บาท</p>
+        </div>
+    </div>
+
+    <script>
+        function calculateSavings() {
+            const monthlySavings = parseFloat(document.getElementById('monthlySavings').value);
+            const annualReturn = parseFloat(document.getElementById('annualReturn').value) / 100;
+            const years = parseInt(document.getElementById('years').value);
+
+            const months = years * 12;
+            const monthlyReturn = annualReturn / 12;
+
+            let finalAmount = 0;
+            let totalPrincipal = 0;
+
+            for (let i = 0; i < months; i++) {
+                finalAmount += monthlySavings;
+                finalAmount *= (1 + monthlyReturn);
+                totalPrincipal += monthlySavings;
+            }
+
+            const totalReturn = finalAmount - totalPrincipal;
+
+            document.getElementById('totalPrincipal').innerText = totalPrincipal.toFixed(2).toLocaleString();
+            document.getElementById('totalReturn').innerText = totalReturn.toFixed(2).toLocaleString();
+            document.getElementById('finalAmount').innerText = finalAmount.toFixed(2).toLocaleString();
+        }
+
+        // เรียกใช้งานฟังก์ชันเมื่อหน้าโหลด เพื่อแสดงผลลัพธ์เริ่มต้น
+        window.onload = calculateSavings;
+    </script>
+</body>
+
+</html>
